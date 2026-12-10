@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using ZombieParty.Models.Data;
+using ZombieParty.Utility;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,7 @@ builder.Services.AddDbContext<ZombiePartyDbContext>(options =>
 );
 
 var app = builder.Build();
+builder.Services.AddSingleton<IImageFileManager, ImageFileManager>(); //Ajout de l'injection de dépendance pour IImageFileManager
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
