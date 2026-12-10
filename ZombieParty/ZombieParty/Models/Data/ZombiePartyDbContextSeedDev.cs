@@ -5,7 +5,7 @@ namespace ZombieParty.Models.Data
       : ZombiePartyDbContextSeed
     {
         protected int numberZombieType = 15;
-        protected int numberZombie = 10;
+        protected int numberZombie = 100;
         protected int numberWeapon = 50;
 
         public ZombiePartyDbContextSeedDev(
