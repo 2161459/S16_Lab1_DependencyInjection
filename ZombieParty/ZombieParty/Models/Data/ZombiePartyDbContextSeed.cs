@@ -2,7 +2,7 @@
 
 namespace ZombieParty.Models.Data
 {
-    public class ZombiePartyDbContextSeed
+    public class ZombiePartyDbContextSeed : IZombiePartyDbContextSeed
     {
         private ILogger<ZombiePartyDbContextSeed> logger; //Permet d'enregistrer les messages d'erreur dans les logs de l'application.
         protected ZombiePartyDbContext context; //Permet d'accéder à la base de données. Le mot protected permet également aux classes enfants d'y accéder.
