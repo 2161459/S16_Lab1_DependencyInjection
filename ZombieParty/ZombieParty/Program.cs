@@ -11,6 +11,7 @@ builder.Services.AddDbContext<ZombiePartyDbContext>(options =>
 );
 
 builder.Services.AddSingleton<IImageFileManager, ImageFileManager>(); //Ajout de l'injection de dépendance pour IImageFileManager
+builder.Services.AddScoped<IZombiePartyDbContextSeed,ZombiePartyDbContextSeed>();
 var app = builder.Build();
 
 
