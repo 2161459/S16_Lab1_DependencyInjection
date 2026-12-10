@@ -3,9 +3,14 @@ using ZombieParty.Models;
 
 namespace ZombieParty.Utility
 {
-    public class ImageFileManager
+    public class ImageFileManager : IImageFileManager
     {
-        public ImageFileManager() { }
+        private readonly IWebHostEnvironment webHostEnvironment; //Ajout DI pour IWebHostEnvironment afin de pouvoir l'utiliser dans la classe ImageFileManager
+
+        public ImageFileManager(IWebHostEnvironment webHostEnvironment) //Ajout DI pour IWebHostEnvironment afin de pouvoir l'utiliser dans la classe ImageFileManager
+        {
+            this.webHostEnvironment = webHostEnvironment;
+        }
 
         public string? UploadImage(IFormCollection form, bool edit, string? oldImagePath = null)
         {
