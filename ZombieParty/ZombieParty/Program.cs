@@ -12,7 +12,17 @@ builder.Services.AddDbContext<ZombiePartyDbContext>(options =>
 
 builder.Services.AddSingleton<IImageFileManager, ImageFileManager>(); //Ajout de l'injection de dépendance pour IImageFileManager
 //builder.Services.AddScoped<IZombiePartyDbContextSeed,ZombiePartyDbContextSeed>();
-builder.Services.AddScoped<IZombiePartyDbContextSeed, ZombiePartyDbContextSeedDev>();
+//builder.Services.AddScoped<IZombiePartyDbContextSeed, ZombiePartyDbContextSeedDev>();
+switch (builder.Environment.EnvironmentName)
+{
+    case "Development":
+        builder.Services.AddScoped<IZombiePartyDbContextSeed, ZombiePartyDbContextSeedDev>(); break;
+    case "StagingPerf":
+        builder.Services.AddScoped<IZombiePartyDbContextSeed, ZombiePartyDbContextSeedStagingPerf>(); break;
+    default:
+        builder.Services.AddScoped<IZombiePartyDbContextSeed, ZombiePartyDbContextSeedProd>(); break;
+}
+
 var app = builder.Build();
 
 
