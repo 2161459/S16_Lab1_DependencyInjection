@@ -10,8 +10,9 @@ builder.Services.AddDbContext<ZombiePartyDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")).UseLazyLoadingProxies()
 );
 
-var app = builder.Build();
 builder.Services.AddSingleton<IImageFileManager, ImageFileManager>(); //Ajout de l'injection de dépendance pour IImageFileManager
+var app = builder.Build();
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())

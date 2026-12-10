@@ -48,24 +48,41 @@ namespace ZombieParty.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Upsert(Zombie zombie)
+        //public async Task<IActionResult> Upsert(Zombie zombie) Premiere facon d'injecter une Dependance dans le controller, c'est de le faire dans le constructeur.
+        public async Task<IActionResult> Upsert([FromServices] IImageFileManager imageFileManager,Zombie zombie)
         {
             if (ModelState.IsValid)
             {
                 //IFormCollection form = HttpContext.Request.Form;
                 //bool edit = zombie.Id != 0;
                 //string? oldImagePath = zombie.Image;
+
+
+
+
+                //Premiere facon d'injecter une Dependance dans le controller, c'est de le faire dans le constructeur.
+
+                //IFormCollection form = HttpContext.Request.Form;
+
+                //bool edit = zombie.Id != 0;
+
+                //string? oldImagePath = zombie.Image;
+
+                //zombie.Image = _imageFileManager.UploadImage(
+                //    form, edit, oldImagePath);
+
+                //// Début du code qui doit être déplacer dans ImageFileManager
+                //var files = form.Files; //nouvelle image récupérée
+
                 IFormCollection form = HttpContext.Request.Form;
 
                 bool edit = zombie.Id != 0;
 
                 string? oldImagePath = zombie.Image;
 
-                zombie.Image = _imageFileManager.UploadImage(
+                zombie.Image = imageFileManager.UploadImage(
                     form, edit, oldImagePath);
 
-                //// Début du code qui doit être déplacer dans ImageFileManager
-                //var files = form.Files; //nouvelle image récupérée
 
                 //if (files.Count > 0)
                 //{
