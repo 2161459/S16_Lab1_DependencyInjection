@@ -34,4 +34,23 @@ app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");
 
+
+// Pour utiliser un service scoped dans Program.cs, il faut d’abord créer un scope (un contenant temporaire qui gère le cycle de vie du service).
+// Note : Lorsqu’une action d’un contrôleur est appelée, elle s’exécute déjà à l’intérieur d’un scope qui est créé automatiquement par le framework.
+
+using (var scope = app.Services.CreateScope()) //Crée un scope temporaire pour pouvoir utiliser les services Scoped dans Program.cs.
+{
+
+    var scopedProvider = scope.ServiceProvider; //Permet d'accéder aux services disponibles dans ce scope.
+    try
+    {
+        var zombiePartyDbContextSeed = scopedProvider.GetRequiredService<IZombiePartyDbContextSeed>(); //Récupère le service que tu as enregistré avec AddScoped.
+        await zombiePartyDbContextSeed.SeedAsync();
+    }
+    catch (Exception ex)
+    {
+        app.Logger.LogError(ex, "An error occurred seeding the DB.");
+    }
+}
+
 app.Run();
